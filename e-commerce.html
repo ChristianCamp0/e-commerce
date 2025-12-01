@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Fakezon.it</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .products, .cart {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 50%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .product {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+
+        button {
+            padding: 5px 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #ddd;
+            padding: 8px 0;
+        }
+
+        #total {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        #buy-button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #007bff;
+            border-radius: 5px;
+        }
+
+        #buy-button:hover {
+            background: #0069d9;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 20px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Mini Fakezon</h1>
+
+<div class="container">
+
+    <!-- LISTA PRODOTTI -->
+    <div class="products">
+        <h2>Prodotti</h2>
+
+        <div class="product">
+            <h3>Canotta</h3>
+		<img src="https://m.media-amazon.com/images/I/61BkIhPDwHL._AC_UY1000_.jpg" width="150">
+            <p>Prezzo: €15</p>
+            <button onclick="addToCart('Maglietta', 15)">Aggiungi al carrello</button>
+        </div>
+
+        <div class="product">
+            <h3>Pantaloni</h3>
+		<img src="https://cdn.shopify.com/s/files/1/0780/2886/5873/files/jogging-moche-homme-min_480x480.jpg?v=1696183556" width="150">
+            <p>Prezzo: €30</p>
+            <button onclick="addToCart('Pantaloni', 30)">Aggiungi al carrello</button>
+        </div>
+
+        <div class="product">
+            <h3>Scarpe</h3>
+		<img src="https://assets.holyart.it/images/AM009002/it/500/R/SN000001/CLOSEUP05_HD/h-d4843d6b/sandali-francescani-cuoio-mod.-bethleem-monaci-atelier.jpg" width="150">
+            <p>Prezzo: €50</p>
+            <button onclick="addToCart('Scarpe', 50)">Aggiungi al carrello</button>
+        </div>
+    </div>
+
+    <!-- CARRELLO -->
+    <div class="cart">
+        <h2>Carrello</h2>
+
+        <div id="cart-items"></div>
+        <div id="total">Totale: €0</div>
+
+        <button id="buy-button" onclick="buy()">Compra</button>
+
+        <div id="message"></div>
+    </div>
+
+</div>
+
+<script>
+    let cart = [];
+    
+    function addToCart(name, price) {
+        cart.push({ name, price });
+        updateCart();
+
+        // cancella il messaggio solo quando aggiungi
+        document.getElementById("message").textContent = "";
+    }
+
+    function updateCart() {
+        const cartItemsDiv = document.getElementById("cart-items");
+        cartItemsDiv.innerHTML = "";
+
+        let total = 0;
+
+        cart.forEach(item => {
+            const div = document.createElement("div");
+            div.classList.add("cart-item");
+            div.textContent = `${item.name} - €${item.price}`;
+            cartItemsDiv.appendChild(div);
+            total += item.price;
+        });
+
+        document.getElementById("total").textContent = "Totale: €" + total;
+    }
+
+    function buy() {
+        const messageDiv = document.getElementById("message");
+
+        if (cart.length === 0) {
+            messageDiv.textContent = "Il carrello è vuoto!";
+            return;
+        }
+
+        // svuota il carrello
+        cart = []; 
+        updateCart();
+
+        // MOSTRA IL MESSAGGIO -> ORA NON VIENE CANCELLATO
+        messageDiv.textContent = "Ordine ricevuto";
+    }
+</script>
+
+</body>
+</html>
